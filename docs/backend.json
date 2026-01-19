@@ -1,0 +1,443 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the platform.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user."
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the user.",
+          "format": "email"
+        },
+        "registrationDate": {
+          "type": "string",
+          "description": "Date and time the user registered.",
+          "format": "date-time"
+        },
+        "subscriptionId": {
+          "type": "string",
+          "description": "Reference to the Subscription. (Relationship: User 1:1 Subscription)"
+        },
+        "isAdmin": {
+          "type": "boolean",
+          "description": "Whether the user has admin privileges."
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "registrationDate"
+      ]
+    },
+    "Author": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Author",
+      "type": "object",
+      "description": "Represents an author of books, articles, videos, or audios.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the author."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the author."
+        },
+        "bio": {
+          "type": "string",
+          "description": "Biography of the author."
+        },
+        "bannerImageUrl": {
+          "type": "string",
+          "description": "URL of the author's banner image.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "bio"
+      ]
+    },
+    "Book": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Book",
+      "type": "object",
+      "description": "Represents a book available on the platform.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the book."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the book."
+        },
+        "authorId": {
+          "type": "string",
+          "description": "Reference to Author. (Relationship: Author 1:N Book)"
+        },
+        "publicationDate": {
+          "type": "string",
+          "description": "Date the book was published.",
+          "format": "date-time"
+        },
+        "coverImageUrl": {
+          "type": "string",
+          "description": "URL of the book's cover image.",
+          "format": "uri"
+        },
+        "ratingIds": {
+          "type": "array",
+          "description": "References to Ratings. (Relationship: Rating N:N Book)",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "authorId",
+        "publicationDate"
+      ]
+    },
+    "Article": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Article",
+      "type": "object",
+      "description": "Represents an article available on the platform.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the article."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the article."
+        },
+        "authorId": {
+          "type": "string",
+          "description": "Reference to Author. (Relationship: Author 1:N Article)"
+        },
+        "publicationDate": {
+          "type": "string",
+          "description": "Date the article was published.",
+          "format": "date-time"
+        },
+        "content": {
+          "type": "string",
+          "description": "Content of the article."
+        },
+        "ratingIds": {
+          "type": "array",
+          "description": "References to Ratings. (Relationship: Rating N:N Article)",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "authorId",
+        "publicationDate",
+        "content"
+      ]
+    },
+    "Video": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Video",
+      "type": "object",
+      "description": "Represents a video available on the platform.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the video."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the video."
+        },
+        "authorId": {
+          "type": "string",
+          "description": "Reference to Author. (Relationship: Author 1:N Video)"
+        },
+        "uploadDate": {
+          "type": "string",
+          "description": "Date the video was uploaded.",
+          "format": "date-time"
+        },
+        "videoUrl": {
+          "type": "string",
+          "description": "URL of the video.",
+          "format": "uri"
+        },
+        "ratingIds": {
+          "type": "array",
+          "description": "References to Ratings. (Relationship: Rating N:N Video)",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "authorId",
+        "uploadDate",
+        "videoUrl"
+      ]
+    },
+    "Audio": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Audio",
+      "type": "object",
+      "description": "Represents an audio file available on the platform.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the audio."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the audio."
+        },
+        "authorId": {
+          "type": "string",
+          "description": "Reference to Author. (Relationship: Author 1:N Audio)"
+        },
+        "uploadDate": {
+          "type": "string",
+          "description": "Date the audio was uploaded.",
+          "format": "date-time"
+        },
+        "audioUrl": {
+          "type": "string",
+          "description": "URL of the audio file.",
+          "format": "uri"
+        },
+        "ratingIds": {
+          "type": "array",
+          "description": "References to Ratings. (Relationship: Rating N:N Audio)",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "authorId",
+        "uploadDate",
+        "audioUrl"
+      ]
+    },
+    "Subscription": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Subscription",
+      "type": "object",
+      "description": "Represents a user's subscription to the platform.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the subscription."
+        },
+        "startDate": {
+          "type": "string",
+          "description": "Date the subscription started.",
+          "format": "date-time"
+        },
+        "endDate": {
+          "type": "string",
+          "description": "Date the subscription ends.",
+          "format": "date-time"
+        },
+        "subscriptionTier": {
+          "type": "string",
+          "description": "The tier of subscription (e.g., free, premium)."
+        }
+      },
+      "required": [
+        "id",
+        "startDate",
+        "endDate",
+        "subscriptionTier"
+      ]
+    },
+    "Rating": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Rating",
+      "type": "object",
+      "description": "Represents a rating given by a user to content.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the rating."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N Rating)"
+        },
+        "ratingValue": {
+          "type": "number",
+          "description": "The rating value (e.g., 1-5 stars)."
+        },
+        "comment": {
+          "type": "string",
+          "description": "Optional comment associated with the rating."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "ratingValue"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profiles. Uses path-based ownership for data privacy.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/authors/{authorId}",
+        "definition": {
+          "entityName": "Author",
+          "schema": {
+            "$ref": "#/backend/entities/Author"
+          },
+          "description": "Stores author profiles.",
+          "params": [
+            {
+              "name": "authorId",
+              "description": "The unique identifier of the author."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/books/{bookId}",
+        "definition": {
+          "entityName": "Book",
+          "schema": {
+            "$ref": "#/backend/entities/Book"
+          },
+          "description": "Stores book information. Includes 'authorId' to easily filter books by author.",
+          "params": [
+            {
+              "name": "bookId",
+              "description": "The unique identifier of the book."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/articles/{articleId}",
+        "definition": {
+          "entityName": "Article",
+          "schema": {
+            "$ref": "#/backend/entities/Article"
+          },
+          "description": "Stores article information. Includes 'authorId' to easily filter articles by author.",
+          "params": [
+            {
+              "name": "articleId",
+              "description": "The unique identifier of the article."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/videos/{videoId}",
+        "definition": {
+          "entityName": "Video",
+          "schema": {
+            "$ref": "#/backend/entities/Video"
+          },
+          "description": "Stores video information. Includes 'authorId' to easily filter videos by author.",
+          "params": [
+            {
+              "name": "videoId",
+              "description": "The unique identifier of the video."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/audios/{audioId}",
+        "definition": {
+          "entityName": "Audio",
+          "schema": {
+            "$ref": "#/backend/entities/Audio"
+          },
+          "description": "Stores audio information. Includes 'authorId' to easily filter audios by author.",
+          "params": [
+            {
+              "name": "audioId",
+              "description": "The unique identifier of the audio."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/subscriptions/{subscriptionId}",
+        "definition": {
+          "entityName": "Subscription",
+          "schema": {
+            "$ref": "#/backend/entities/Subscription"
+          },
+          "description": "Stores subscription details.",
+          "params": [
+            {
+              "name": "subscriptionId",
+              "description": "The unique identifier of the subscription."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/ratings/{ratingId}",
+        "definition": {
+          "entityName": "Rating",
+          "schema": {
+            "$ref": "#/backend/entities/Rating"
+          },
+          "description": "Stores ratings given by users to content.",
+          "params": [
+            {
+              "name": "ratingId",
+              "description": "The unique identifier of the rating."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to support a personal development platform with user authentication, content browsing (books, articles, videos, audios), author-specific content filtering, subscription management, an AI-powered Q&A feature, content rating, and admin content management. The structure prioritizes authorization independence and secure data access.  \n\nKey structural decisions and their justifications:\n\n1.  **User Data (`/users/{userId}`)**:  User profiles are stored under their unique `userId`, enabling path-based ownership. The `subscriptionId` is stored directly within the user document, facilitating easy access to subscription information.\n\n2.  **Subscriptions (`/subscriptions/{subscriptionId}`)**: Stores subscription details.  \n\n3.  **Authors (`/authors/{authorId}`)**: Author profiles are stored in a top-level collection.  This simplifies retrieval and management of author information.\n\n4.  **Content Collections (Books, Articles, Videos, Audios)**: Each content type has its own top-level collection (e.g., `/books`, `/articles`). The `authorId` is stored within each content document.  This enables efficient querying for content by a specific author. Rating IDs are stored as an array within each content document, which is consistent with the database schema provided.  The number of ratings are expected to be limited.\n\n5.  **Ratings (`/ratings/{ratingId}`)**: Stores ratings for each content. A `userId` is required to ensure that each rating is linked to a particular user.\n\n\n**Authorization Independence (Denormalization)**:\n*   The structure avoids hierarchical `get()` calls in security rules. Each content document stores its `authorId`.  Access control is based on the existence of documents and the `request.auth.uid`.\n\n**QAPs (Rules are not Filters)**:\n*   **Secure List Operations:**  The segregation of content types into separate collections, and the path-based ownership of user data, ensures that list operations can be secured effectively using Firestore rules.\n*   **Membership Map:** The application does not implement any collaborative data and therefore a membership map is not required.\n\nThis structure facilitates simple and robust security rules, supports efficient querying, and maintains data integrity across the platform."
+  }
+}

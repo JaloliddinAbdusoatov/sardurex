@@ -1,0 +1,112 @@
+{
+  "placeholderImages": [
+    {
+      "id": "author-1",
+      "description": "Portrait of a wise, modern teacher with a thoughtful expression.",
+      "imageUrl": "https://images.unsplash.com/photo-1560250097-0b93528c311a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtYW4lMjBwb3J0cmFpdHxlbnwwfHx8fDE3Njg0ODUwMTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "author-2",
+      "description": "Portrait of a creative and inspiring female author.",
+      "imageUrl": "https://images.unsplash.com/photo-1546961329-78bef0414d7c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc2ODQ2NDM4M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "author-3",
+      "description": "Portrait of a professional and confident business-oriented author.",
+      "imageUrl": "https://images.unsplash.com/photo-1595211877493-41a4e5f236b3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxwcm9mZXNzaW9uYWwlMjBwb3J0cmFpdHxlbnwwfHx8fDE3Njg1MjY0MDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "professional portrait"
+    },
+    {
+      "id": "hero-1",
+      "description": "A grand library or study room, conveying knowledge.",
+      "imageUrl": "https://images.unsplash.com/photo-1718327453695-4d32b94c90a4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxsaWJyYXJ5JTIwc3R1ZHl8ZW58MHx8fHwxNzY4NTAyNTQwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "library study"
+    },
+    {
+      "id": "hero-2",
+      "description": "A person meditating on a mountain, symbolizing peace and growth.",
+      "imageUrl": "https://images.unsplash.com/photo-1582646999621-ff4ce9199d4c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtb3VudGFpbiUyMG1lZGl0YXRpb258ZW58MHx8fHwxNzY4NTM0ODk4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mountain meditation"
+    },
+    {
+      "id": "hero-3",
+      "description": "A bustling city with light trails, symbolizing progress and modernity.",
+      "imageUrl": "https://images.unsplash.com/photo-1627813300968-47db1969d685?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y2l0eSUyMHByb2dyZXNzfGVufDB8fHx8MTc2ODUzNDg5OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "city progress"
+    },
+    {
+      "id": "user-avatar",
+      "description": "A generic user avatar.",
+      "imageUrl": "https://images.unsplash.com/photo-1701615004837-40d8573b6652?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx1c2VyJTIwYXZhdGFyfGVufDB8fHx8MTc2ODQ1MDEyNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "user avatar"
+    },
+    {
+      "id": "book-1",
+      "description": "Abstract cover with flowing lines.",
+      "imageUrl": "https://images.unsplash.com/photo-1662948496947-e6ea8610f350?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGNvdmVyfGVufDB8fHx8MTc2ODUzMzM4NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract cover"
+    },
+    {
+      "id": "book-2",
+      "description": "Geometric patterns on a book cover.",
+      "imageUrl": "https://images.unsplash.com/photo-1595411425732-e69c1abe2763?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxnZW9tZXRyaWMlMjBwYXR0ZXJufGVufDB8fHx8MTc2ODQ1ODY5Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "geometric pattern"
+    },
+    {
+      "id": "book-3",
+      "description": "Minimalist book cover design.",
+      "imageUrl": "https://images.unsplash.com/photo-1643576779688-53380749ec09?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxtaW5pbWFsaXN0JTIwY292ZXJ8ZW58MHx8fHwxNzY4NTM0ODk4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "minimalist cover"
+    },
+    {
+      "id": "book-4",
+      "description": "Nature-inspired book cover.",
+      "imageUrl": "https://images.unsplash.com/photo-1575052797560-b98f78ed853b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxuYXR1cmUlMjBjb3ZlcnxlbnwwfHx8fDE3Njg1MzQ4OTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "nature cover"
+    },
+    {
+      "id": "video-1",
+      "description": "A person giving a presentation on a stage.",
+      "imageUrl": "https://images.unsplash.com/photo-1664262283608-05edf08055be?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxzdGFnZSUyMHByZXNlbnRhdGlvbnxlbnwwfHx8fDE3Njg1MzQ4OTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "stage presentation"
+    },
+    {
+      "id": "video-2",
+      "description": "A close-up of a person speaking to the camera.",
+      "imageUrl": "https://images.unsplash.com/photo-1729551610680-c6ea05b08937?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxpbnRlcnZpZXclMjB0YWxrfGVufDB8fHx8MTc2ODUzNDg5OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "interview talk"
+    },
+    {
+      "id": "video-3",
+      "description": "Animated graphics for a video thumbnail.",
+      "imageUrl": "https://images.unsplash.com/photo-1716983945406-a964a5e69022?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxhbmltYXRlZCUyMGdyYXBoaWNzfGVufDB8fHx8MTc2ODUzNDg5OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "animated graphics"
+    },
+    {
+      "id": "audio-1",
+      "description": "Sound waves visualization.",
+      "imageUrl": "https://images.unsplash.com/photo-1724185773486-0b39642e607e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzb3VuZCUyMHdhdmVzfGVufDB8fHx8MTc2ODQyNzQ5Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sound waves"
+    },
+    {
+      "id": "audio-2",
+      "description": "A vintage microphone.",
+      "imageUrl": "https://images.unsplash.com/photo-1567255418477-42066df75420?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx2aW50YWdlJTIwbWljcm9waG9uZXxlbnwwfHx8fDE3Njg1MzQ4OTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "vintage microphone"
+    },
+    {
+      "id": "article-1",
+      "description": "A person writing in a notebook.",
+      "imageUrl": "https://images.unsplash.com/photo-1517971071642-34a2d3ecc9cd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3cml0aW5nJTIwbm90ZWJvb2t8ZW58MHx8fHwxNzY4NTM0ODk4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "writing notebook"
+    },
+    {
+      "id": "article-2",
+      "description": "A flat lay of a desk with a laptop and coffee.",
+      "imageUrl": "https://images.unsplash.com/photo-1523340954243-d2b6af5d9908?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxkZXNrJTIwZmxhdGxheXxlbnwwfHx8fDE3Njg1MzQ4OTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "desk flatlay"
+    }
+  ]
+}

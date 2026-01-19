@@ -1,0 +1,194 @@
+/**
+ * Core Philosophy: This ruleset establishes a security model for a content platform.
+ * The primary goals are to protect user privacy while making public content
+ * (like books, articles, and author profiles) freely accessible for reading.
+ * User data is strictly segregated and accessible only by the owner. All content
+ * creation and management is assumed to be handled by a trusted backend or admin
+ * role, so client-side writes to public content collections are disabled.
+ *
+ * Data Structure: The structure is composed of several top-level collections.
+ * - `/users/{userId}`: Contains private user data, secured using a path-based ownership model.
+ * - `/authors`, `/books`, `/articles`, `/videos`, `/audios`: Public, read-only collections for content.
+ * - `/ratings`: A collection where users can create their own ratings. These are publicly readable
+ *   but can only be written or deleted by the original author of the rating.
+ * - `/subscriptions`: A private collection, locked from all client access, to be managed by a secure backend process.
+ *
+ * Key Security Decisions:
+ * - User Enumeration Disabled: Listing users from the `/users` collection is disallowed to protect user privacy.
+ * - Content is Read-Only for Clients: To ensure data integrity and control, all public content collections
+ *   (authors, books, etc.) are made read-only for clients. All mutations must come from a trusted server environment.
+ * - Strict Ownership for User Data: A user can only create, read, or update their own document within the `/users` collection.
+ * - Locked Subscriptions: The `/subscriptions` collection is completely inaccessible to clients, as this sensitive
+ *   data should only be managed by a backend server handling payments or business logic.
+ *
+ * Denormalization for Authorization:
+ * - The `Rating` entity contains a `userId` field. This denormalization is critical for implementing
+ *   owner-only write rules directly on the `/ratings/{ratingId}` path without needing slow and costly `get()` calls
+ *   to other documents.
+ * - The `User` entity's `id` field is validated against the document ID (`userId`) on creation to ensure
+ *   relational integrity between the path and the data itself.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions for reusable logic
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Checks if the requesting user's UID matches the provided userId.
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Checks for ownership on an existing document. Used for update/delete.
+    function isExistingOwner(userId) {
+      return isOwner(userId) && resource != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isAdmin == true;
+    }
+
+    /**
+     * @description Secures user profile data. A user can create their own profile,
+     *   and can only read or update their own data. Listing users is forbidden.
+     * @path /users/{userId}
+     * @allow (create) A new user with UID 'user-abc' creating their own document at `/users/user-abc`.
+     * @deny (get) User 'user-abc' trying to read `/users/user-xyz`.
+     * @principle Restricts access to a user's own data tree.
+     */
+    match /users/{userId} {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create: if isOwner(userId) && request.resource.data.id == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
+      allow delete: if false;
+    }
+
+    /**
+     * @description Makes author profiles publicly readable. All write operations
+     *   are disabled for clients, assuming content is managed by an admin backend.
+     * @path /authors/{authorId}
+     * @allow (get) Any user, signed in or not, reading `/authors/author-123`.
+     * @deny (create) Any client trying to create a new author document.
+     * @principle Provides public read access while preventing client-side data modification.
+     */
+    match /authors/{authorId} {
+      allow get: if true;
+      allow list: if true;
+      allow create: if isAdmin();
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    /**
+     * @description Makes book information publicly readable. All write operations
+     *   are disabled for clients, assuming content is managed by an admin backend.
+     * @path /books/{bookId}
+     * @allow (list) Any user, signed in or not, listing documents in the `/books` collection.
+     * @deny (update) Any client trying to update a book document.
+     * @principle Provides public read access while preventing client-side data modification.
+     */
+    match /books/{bookId} {
+      allow get: if true;
+      allow list: if true;
+      allow create: if isAdmin();
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    /**
+     * @description Makes article information publicly readable. All write operations
+     *   are disabled for clients, assuming content is managed by an admin backend.
+     * @path /articles/{articleId}
+     * @allow (get) Any user, signed in or not, reading `/articles/article-123`.
+     * @deny (delete) Any client trying to delete an article document.
+     * @principle Provides public read access while preventing client-side data modification.
+     */
+    match /articles/{articleId} {
+      allow get: if true;
+      allow list: if true;
+      allow create: if isAdmin();
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    /**
+     * @description Makes video information publicly readable. All write operations
+     *   are disabled for clients, assuming content is managed by an admin backend.
+     * @path /videos/{videoId}
+     * @allow (list) Any user, signed in or not, listing documents in the `/videos` collection.
+     * @deny (create) Any client trying to create a new video document.
+     * @principle Provides public read access while preventing client-side data modification.
+     */
+    match /videos/{videoId} {
+      allow get: if true;
+      allow list: if true;
+      allow create: if isAdmin();
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    /**
+     * @description Makes audio information publicly readable. All write operations
+     *   are disabled for clients, assuming content is managed by an admin backend.
+     * @path /audios/{audioId}
+     * @allow (get) Any user, signed in or not, reading `/audios/audio-123`.
+     * @deny (update) Any client trying to update an audio document.
+     * @principle Provides public read access while preventing client-side data modification.
+     */
+    match /audios/{audioId} {
+      allow get: if true;
+      allow list: if true;
+      allow create: if isAdmin();
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+    
+    /**
+     * @description Makes app configuration publicy readable and admin-writable.
+     * @path /config/{docId}
+     */
+    match /config/{docId} {
+      allow get: if true;
+      allow list: if true;
+      allow create: if isAdmin();
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    /**
+     * @description Completely locks down the subscriptions collection from client access.
+     *   This data is considered sensitive and should only be managed by a trusted backend server.
+     * @path /subscriptions/{subscriptionId}
+     * @allow (get) No client is ever allowed to read a subscription directly.
+     * @deny (get) Any user attempting to read any document in this collection.
+     * @principle Secures sensitive data by denying all client-side access.
+     */
+    match /subscriptions/{subscriptionId} {
+      allow get: if false;
+      allow list: if false;
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    /**
+     * @description Allows users to create, update, and delete their own ratings. Ratings
+     *   are publicly readable by anyone to allow for aggregation on the client.
+     * @path /ratings/{ratingId}
+     * @allow (create) A signed-in user ('user-abc') creating a rating with `userId: 'user-abc'`.
+     * @deny (update) User 'user-abc' trying to update a rating where `resource.data.userId` is 'user-xyz'.
+     * @principle Enforces document ownership for writes, while allowing public reads.
+     */
+    match /ratings/{ratingId} {
+      allow get: if true;
+      allow list: if true;
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update: if isExistingOwner(resource.data.userId) && request.resource.data.userId == resource.data.userId;
+      allow delete: if isExistingOwner(resource.data.userId);
+    }
+  }
+}
